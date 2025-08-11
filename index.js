@@ -38,20 +38,21 @@ app.use(
     saveUninitialized: true,
     cookie: {
       maxAge: 1000 * 60 * 60 * 24,
-      secure: false, // true when only production
+      secure: true, // true when only production
+      httpOnly: true,
+      sameSite: "none",
     },
   })
 );
 
 app.get("/", (req, res) => {
   res.send("<h1>The API is working Successfully</h1>");
-})
+});
 
 app.use("/api/v1", registerRouter);
 app.use("/api/v1", userRouter);
 app.use("/api/v1", teamRouter);
 app.use("/api/v1", authRouter);
-
 
 try {
   await connect(URI);
