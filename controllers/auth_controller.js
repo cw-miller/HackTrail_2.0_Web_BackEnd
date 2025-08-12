@@ -2,7 +2,7 @@ const handleLogin = async (req, res) => {
   try {
     const { username, password } = req.body;
 
-    if (username === "admin" && password === "admin") {
+    if (username === "admin" && password === "HackSi00ctSc") {
       req.session.user = {
         u_id: 1,
       };
