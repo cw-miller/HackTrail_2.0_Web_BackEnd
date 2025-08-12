@@ -24,6 +24,7 @@ const mongoStore = MongoStore.create({
 });
 
 app.use(json());
+app.set("trust proxy", 1)
 app.use(
   cors({
     origin: ORIGIN,

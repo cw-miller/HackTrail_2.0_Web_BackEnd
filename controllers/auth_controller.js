@@ -7,6 +7,15 @@ const handleLogin = async (req, res) => {
         u_id: 1,
       };
 
+      req.session.save(err => {
+        if (err) {
+          console.error("Session save error:", err);
+          return res.status(500).json({
+            message: "Error saving session",
+            isLogged: false,
+          });
+        }})
+
       return res.status(200).json({
         message: "Successfully Logged In",
         isLogged: true,
@@ -28,6 +37,8 @@ const handleLogin = async (req, res) => {
 
 const handleLogout = async (req, res) => {
   try {
+    console.log(req.session.user);
+    
     req.session.destroy((err) => {
       if (err) {
         console.error(err);
